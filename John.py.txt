@@ -1,0 +1,63 @@
+import tkinter as tk
+
+# tarefas
+tarefas = []
+
+# janela principal
+janela = tk.Tk()
+janela.title('Lista de Tarefas')
+janela.geometry("400x300")
+
+# telas
+tela_login = tk.Frame(janela)
+tela_app = tk.Frame(janela)
+
+tela_login.pack(fill="both", expand=True)
+
+# função trocar tela
+def mostra_tela(tela):
+    tela_login.pack_forget()
+    tela_app.pack_forget()
+    tela.pack(fill="both", expand=True)
+
+# ===== TELA LOGIN =====
+tk.Label(
+    tela_login,
+    text='Bem-vindo à sua lista de tarefas!',
+    font=('Arial', 16)
+).pack(pady=15)
+
+tk.Label(
+    tela_login,
+    text='Digite seu e-mail:',
+    font=('Arial', 12)
+).pack(pady=(10, 5))
+
+entrada_email = tk.Entry(
+    tela_login,
+    font=('Arial', 14),
+    width=30
+)
+entrada_email.pack(pady=10)
+
+def enviar_email():
+    email = entrada_email.get()
+    print('Email enviado para:', email)
+    mostra_tela(tela_app)
+
+tk.Button(
+    tela_login,
+    text='Entrar',
+    font=('Arial', 12),
+    command=enviar_email
+).pack(pady=20)
+
+# ===== TELA APP =====
+tk.Label(
+    tela_app,
+    text='Tela principal do app',
+    font=('Arial', 16)
+).pack(pady=30)
+
+# sempre o último
+janela.mainloop()
